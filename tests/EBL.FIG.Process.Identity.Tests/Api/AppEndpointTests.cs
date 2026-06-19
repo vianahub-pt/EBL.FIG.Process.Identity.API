@@ -45,7 +45,7 @@ public class AppEndpointTests : IClassFixture<AppEndpointTests.AppWebApplication
     public async Task GetAll_Sucesso_DeveRetornar200()
     {
         var apps = Enumerable.Range(1, 3)
-            .Select(i => new AppResponse { Id = i, TenantId = 1, Name = $"App {i}", IsActive = true })
+            .Select(i => new AppResponse { Id = i, Tenant = "Tenant 1", Name = $"App {i}", IsActive = true })
             .ToList();
 
         _factory.AppAppServiceMock
@@ -91,7 +91,7 @@ public class AppEndpointTests : IClassFixture<AppEndpointTests.AppWebApplication
     [Trait("Api", "")]
     public async Task GetById_Sucesso_DeveRetornar200()
     {
-        var app = new AppDetailResponse { Id = 1, TenantId = 1, Name = "App Test", Description = "Descrição", IsActive = true };
+        var app = new AppDetailResponse { Id = 1, Tenant = "Tenant 1", Name = "App Test", Description = "Descrição", IsActive = true };
 
         _factory.AppAppServiceMock
             .Setup(x => x.GetByIdAsync(1, It.IsAny<CancellationToken>()))
@@ -143,7 +143,7 @@ public class AppEndpointTests : IClassFixture<AppEndpointTests.AppWebApplication
     public async Task GetPaged_Sucesso_DeveRetornar200()
     {
         var items = Enumerable.Range(1, 2)
-            .Select(i => new AppResponse { Id = i, TenantId = 1, Name = $"App {i}", IsActive = true })
+            .Select(i => new AppResponse { Id = i, Tenant = "Tenant 1", Name = $"App {i}", IsActive = true })
             .ToList();
 
         var paged = new ListPageResponse<AppResponse>(items, 1, 10, 2, 1);

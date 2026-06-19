@@ -66,7 +66,7 @@ public class ResourceAppServiceTests
     public async Task GetAllAsync_Sucesso_DeveRetornarLista()
     {
         var entities = new List<ResourceEntity> { BuildResource(1), BuildResource(2) };
-        var mapped = new List<ResourceResponse> { new() { Id = 1, AppId = 1, Name = "Resource 1", IsActive = true }, new() { Id = 2, AppId = 1, Name = "Resource 2", IsActive = true } };
+        var mapped = new List<ResourceResponse> { new() { Id = 1, Application = "App Test", Name = "Resource 1", IsActive = true }, new() { Id = 2, Application = "App Test", Name = "Resource 2", IsActive = true } };
         _repoMock.Setup(x => x.GetAllAsync(TenantId, AppId, default)).ReturnsAsync(entities);
         _mapperMock.Setup(x => x.Map<IEnumerable<ResourceResponse>>(entities)).Returns(mapped);
 
@@ -100,7 +100,7 @@ public class ResourceAppServiceTests
     public async Task GetByIdAsync_Sucesso_DeveRetornarResource()
     {
         var entity = BuildResource(1);
-        var mapped = new ResourceDetailResponse { Id = 1, AppId = AppId, Name = "Resource Test", Description = "Descrição", IsActive = true };
+        var mapped = new ResourceDetailResponse { Id = 1, Application = "App Test", Name = "Resource Test", Description = "Descrição", IsActive = true };
         _repoMock.Setup(x => x.GetByIdAsync(TenantId, AppId, 1, default)).ReturnsAsync(entity);
         _mapperMock.Setup(x => x.Map<ResourceDetailResponse>(entity)).Returns(mapped);
 
@@ -134,7 +134,7 @@ public class ResourceAppServiceTests
     {
         var entities = new List<ResourceEntity> { BuildResource(1) };
         var listPage = new ListPage<ResourceEntity> { Items = entities, TotalItems = 1, TotalPages = 1, PageNumber = 1, PageSize = 10 };
-        var mappedPage = new ListPageResponse<ResourceResponse>(new List<ResourceResponse> { new() { Id = 1, AppId = 1, Name = "Resource Test", IsActive = true } }, 1, 10, 1, 1);
+        var mappedPage = new ListPageResponse<ResourceResponse>(new List<ResourceResponse> { new() { Id = 1, Application = "App Test", Name = "Resource Test", IsActive = true } }, 1, 10, 1, 1);
         _repoMock.Setup(x => x.GetPagedAsync(TenantId, AppId, It.IsAny<PagedFilter>(), default)).ReturnsAsync(listPage);
         _mapperMock.Setup(x => x.Map<ListPageResponse<ResourceResponse>>(listPage)).Returns(mappedPage);
 

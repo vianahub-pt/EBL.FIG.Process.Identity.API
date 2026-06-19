@@ -62,7 +62,7 @@ public class AppAppServiceTests
     public async Task GetAllAsync_Sucesso_DeveRetornarLista()
     {
         var entities = new List<AppEntity> { BuildApp(1), BuildApp(2) };
-        var mapped = new List<AppResponse> { new() { Id = 1, TenantId = 1, Name = "App 1", IsActive = true }, new() { Id = 2, TenantId = 1, Name = "App 2", IsActive = true } };
+        var mapped = new List<AppResponse> { new() { Id = 1, Tenant = "Tenant 1", Name = "App 1", IsActive = true }, new() { Id = 2, Tenant = "Tenant 1", Name = "App 2", IsActive = true } };
         _repoMock.Setup(x => x.GetAllAsync(TenantId, default)).ReturnsAsync(entities);
         _mapperMock.Setup(x => x.Map<IEnumerable<AppResponse>>(entities)).Returns(mapped);
 
@@ -96,7 +96,7 @@ public class AppAppServiceTests
     public async Task GetByIdAsync_Sucesso_DeveRetornarApp()
     {
         var entity = BuildApp(1);
-        var mapped = new AppDetailResponse { Id = 1, TenantId = TenantId, Name = "App Test", Description = "Descrição", IsActive = true };
+        var mapped = new AppDetailResponse { Id = 1, Tenant = "Tenant 1", Name = "App Test", Description = "Descrição", IsActive = true };
         _repoMock.Setup(x => x.GetByIdAsync(TenantId, 1, default)).ReturnsAsync(entity);
         _mapperMock.Setup(x => x.Map<AppDetailResponse>(entity)).Returns(mapped);
 
@@ -130,7 +130,7 @@ public class AppAppServiceTests
     {
         var entities = new List<AppEntity> { BuildApp(1) };
         var listPage = new ListPage<AppEntity> { Items = entities, TotalItems = 1, TotalPages = 1, PageNumber = 1, PageSize = 10 };
-        var mappedPage = new ListPageResponse<AppResponse>(new List<AppResponse> { new() { Id = 1, TenantId = 1, Name = "App Test", IsActive = true } }, 1, 10, 1, 1);
+        var mappedPage = new ListPageResponse<AppResponse>(new List<AppResponse> { new() { Id = 1, Tenant = "Tenant 1", Name = "App Test", IsActive = true } }, 1, 10, 1, 1);
         _repoMock.Setup(x => x.GetPagedAsync(TenantId, It.IsAny<PagedFilter>(), default)).ReturnsAsync(listPage);
         _mapperMock.Setup(x => x.Map<ListPageResponse<AppResponse>>(listPage)).Returns(mappedPage);
 

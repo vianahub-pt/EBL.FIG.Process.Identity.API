@@ -44,7 +44,7 @@ public class RoleEndpointTests : IClassFixture<RoleEndpointTests.RoleWebApplicat
     public async Task GetAll_Sucesso_DeveRetornar200()
     {
         var roles = Enumerable.Range(1, 3)
-            .Select(i => new RoleResponse { Id = i, AppId = 1, Name = $"Role {i}", IsActive = true })
+            .Select(i => new RoleResponse { Id = i, Application = "App Test", Name = $"Role {i}", IsActive = true })
         .ToList();
 
         _factory.RoleAppServiceMock
@@ -90,7 +90,7 @@ public class RoleEndpointTests : IClassFixture<RoleEndpointTests.RoleWebApplicat
     [Trait("Api", "")]
     public async Task GetById_Sucesso_DeveRetornar200()
     {
-        var role = new RoleDetailResponse { Id = 1, AppId = 1, Name = "Role Test", Description = "Descrição", IsActive = true };
+        var role = new RoleDetailResponse { Id = 1, Application = "App Test", Name = "Role Test", Description = "Descrição", IsActive = true };
 
         _factory.RoleAppServiceMock
             .Setup(x => x.GetByIdAsync(1, It.IsAny<CancellationToken>()))
@@ -142,7 +142,7 @@ public class RoleEndpointTests : IClassFixture<RoleEndpointTests.RoleWebApplicat
     public async Task GetPaged_Sucesso_DeveRetornar200()
     {
         var items = Enumerable.Range(1, 2)
-            .Select(i => new RoleResponse { Id = i, AppId = 1, Name = $"Role {i}", IsActive = true })
+            .Select(i => new RoleResponse { Id = i, Application = "App Test", Name = $"Role {i}", IsActive = true })
         .ToList();
 
         var paged = new ListPageResponse<RoleResponse>(items, 1, 10, 2, 1);

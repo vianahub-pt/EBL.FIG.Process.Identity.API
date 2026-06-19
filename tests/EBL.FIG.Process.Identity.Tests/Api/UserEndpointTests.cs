@@ -88,7 +88,7 @@ public class UserEndpointTests : IClassFixture<UserEndpointTests.UserWebApplicat
     [Trait("Api", "")]
     public async Task GetById_Sucesso_DeveRetornar200()
     {
-        var user = new UserResponse { Id = 1, Name = "User Test", IsActive = true };
+        var user = new UserDetailResponse { Id = 1, Name = "User Test", IsActive = true };
 
         _factory.UserAppServiceMock
             .Setup(x => x.GetByIdAsync(1, It.IsAny<CancellationToken>()))
@@ -105,7 +105,7 @@ public class UserEndpointTests : IClassFixture<UserEndpointTests.UserWebApplicat
     {
         _factory.UserAppServiceMock
             .Setup(x => x.GetByIdAsync(99, It.IsAny<CancellationToken>()))
-            .ReturnsAsync((UserResponse)null);
+            .ReturnsAsync((UserDetailResponse)null);
         _factory.NotifyMock
             .Setup(x => x.HasNotify()).Returns(true);
         _factory.NotifyMock

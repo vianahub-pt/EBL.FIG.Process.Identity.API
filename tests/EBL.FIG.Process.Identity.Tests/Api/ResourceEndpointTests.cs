@@ -44,7 +44,7 @@ public class ResourceEndpointTests : IClassFixture<ResourceEndpointTests.Resourc
     public async Task GetAll_Sucesso_DeveRetornar200()
     {
         var resources = Enumerable.Range(1, 3)
-            .Select(i => new ResourceResponse { Id = i, AppId = 1, Name = $"Resource {i}", IsActive = true })
+            .Select(i => new ResourceResponse { Id = i, Application = "App Test", Name = $"Resource {i}", IsActive = true })
         .ToList();
 
         _factory.ResourceAppServiceMock
@@ -90,7 +90,7 @@ public class ResourceEndpointTests : IClassFixture<ResourceEndpointTests.Resourc
     [Trait("Api", "")]
     public async Task GetById_Sucesso_DeveRetornar200()
     {
-        var resource = new ResourceDetailResponse { Id = 1, AppId = 1, Name = "Resource Test", Description = "Descrição", IsActive = true };
+        var resource = new ResourceDetailResponse { Id = 1, Application = "App Test", Name = "Resource Test", Description = "Descrição", IsActive = true };
 
         _factory.ResourceAppServiceMock
             .Setup(x => x.GetByIdAsync(1, It.IsAny<CancellationToken>()))
@@ -142,7 +142,7 @@ public class ResourceEndpointTests : IClassFixture<ResourceEndpointTests.Resourc
     public async Task GetPaged_Sucesso_DeveRetornar200()
     {
         var items = Enumerable.Range(1, 2)
-            .Select(i => new ResourceResponse { Id = i, AppId = 1, Name = $"Resource {i}", IsActive = true })
+            .Select(i => new ResourceResponse { Id = i, Application = "App Test", Name = $"Resource {i}", IsActive = true })
         .ToList();
 
         var paged = new ListPageResponse<ResourceResponse>(items, 1, 10, 2, 1);

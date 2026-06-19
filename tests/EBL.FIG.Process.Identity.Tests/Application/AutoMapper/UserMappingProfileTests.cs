@@ -72,7 +72,7 @@ public class UserMappingProfileTests
 
         Assert.NotNull(result);
         Assert.Equal(5, result.Id);
-        Assert.Equal(TenantId, result.TenantId);
+        Assert.Equal("Tenant 1", result.Tenant);
         Assert.Equal("Ana Lima", result.Name);
         Assert.Equal("https://img.example.com/ana.jpg", result.UrlImage);
         Assert.True(result.IsActive);

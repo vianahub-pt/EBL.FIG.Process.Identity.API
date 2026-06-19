@@ -66,7 +66,7 @@ public class RoleAppServiceTests
     public async Task GetAllAsync_Sucesso_DeveRetornarLista()
     {
         var entities = new List<RoleEntity> { BuildRole(1), BuildRole(2) };
-        var mapped = new List<RoleResponse> { new() { Id = 1, AppId = 1, Name = "Role 1", IsActive = true }, new() { Id = 2, AppId = 1, Name = "Role 2", IsActive = true } };
+        var mapped = new List<RoleResponse> { new() { Id = 1, Application = "App Test", Name = "Role 1", IsActive = true }, new() { Id = 2, Application = "App Test", Name = "Role 2", IsActive = true } };
         _repoMock.Setup(x => x.GetAllAsync(TenantId, AppId, default)).ReturnsAsync(entities);
         _mapperMock.Setup(x => x.Map<IEnumerable<RoleResponse>>(entities)).Returns(mapped);
 
@@ -100,7 +100,7 @@ public class RoleAppServiceTests
     public async Task GetByIdAsync_Sucesso_DeveRetornarRole()
     {
         var entity = BuildRole(1);
-        var mapped = new RoleDetailResponse { Id = 1, AppId = AppId, Name = "Role Test", Description = "Descrição", IsActive = true };
+        var mapped = new RoleDetailResponse { Id = 1, Application = "App Test", Name = "Role Test", Description = "Descrição", IsActive = true };
         _repoMock.Setup(x => x.GetByIdAsync(TenantId, AppId, 1, default)).ReturnsAsync(entity);
         _mapperMock.Setup(x => x.Map<RoleDetailResponse>(entity)).Returns(mapped);
 
@@ -134,7 +134,7 @@ public class RoleAppServiceTests
     {
         var entities = new List<RoleEntity> { BuildRole(1) };
         var listPage = new ListPage<RoleEntity> { Items = entities, TotalItems = 1, TotalPages = 1, PageNumber = 1, PageSize = 10 };
-        var mappedPage = new ListPageResponse<RoleResponse>(new List<RoleResponse> { new() { Id = 1, AppId = 1, Name = "Role Test", IsActive = true } }, 1, 10, 1, 1);
+        var mappedPage = new ListPageResponse<RoleResponse>(new List<RoleResponse> { new() { Id = 1, Application = "App Test", Name = "Role Test", IsActive = true } }, 1, 10, 1, 1);
         _repoMock.Setup(x => x.GetPagedAsync(TenantId, AppId, It.IsAny<PagedFilter>(), default)).ReturnsAsync(listPage);
         _mapperMock.Setup(x => x.Map<ListPageResponse<RoleResponse>>(listPage)).Returns(mappedPage);
 

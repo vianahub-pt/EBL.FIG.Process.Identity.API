@@ -41,7 +41,7 @@ public class AppMappingProfileTests
 
         Assert.NotNull(result);
         Assert.Equal(3, result.Id);
-        Assert.Equal(TenantId, result.TenantId);
+        Assert.Equal("Tenant 1", result.Tenant);
         Assert.Equal("Minha App", result.Name);
         Assert.True(result.IsActive);
     }
@@ -73,7 +73,7 @@ public class AppMappingProfileTests
 
         Assert.NotNull(result);
         Assert.Equal(5, result.Id);
-        Assert.Equal(TenantId, result.TenantId);
+        Assert.Equal("Tenant 1", result.Tenant);
         Assert.Equal("App Detalhada", result.Name);
         Assert.Equal("Descrição da App", result.Description);
         Assert.True(result.IsActive);
